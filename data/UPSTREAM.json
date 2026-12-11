@@ -2,11 +2,11 @@
  "_note": "Written by tools/sync_keeperfx.py: the upstream revisions the generated data (data/*.json except the overlay, crates/kfx-gfx/src/gen_*.rs) was made from.",
  "keeperfx": {
   "repository": "https://github.com/dkfans/keeperfx",
-  "commit": "b6396bd62c85bba0cf17173e640d5f44dbdbb31a",
-  "date": "2026-11-12T02:31:30+01:00"
+  "commit": "a1e69580d04424fd0b268d290f88c3c85185caf3",
+  "date": "2026-12-11T10:14:53+01:00"
  },
  "wiki": {
   "repository": "https://github.com/dkfans/keeperfx.wiki",
-  "commit": "c3461a0443dd60a2ac95302034dce5fd55a04225"
+  "commit": "e21329644f20b76c18294258841309270a0d24ea"
  }
 }
