@@ -121,6 +121,20 @@
         "value": 8
       }
     ],
+    "collision_flags_commands": [
+      {
+        "name": "BLOCK_CREATURES",
+        "value": 1
+      },
+      {
+        "name": "BLOCK_SHOTS",
+        "value": 2
+      },
+      {
+        "name": "BLOCK_SIGHT",
+        "value": 4
+      }
+    ],
     "computer_check_func_type": [
       {
         "name": "checks_hates",
@@ -1804,6 +1818,10 @@
       {
         "name": "MIDAS",
         "value": 8
+      },
+      {
+        "name": "INDESTRUCTIBLE",
+        "value": 16
       }
     ],
     "follow_behavior_commands": [
@@ -4519,7 +4537,7 @@
         "value": 9
       },
       {
-        "name": "gold_slabs_div2",
+        "name": "slabs_mul2",
         "value": 10
       },
       {
@@ -4770,7 +4788,7 @@
     },
     "object_desc": {
       "ref": "object",
-      "declared": "src/config_objects.c:41"
+      "declared": "src/config_objects.c:42"
     },
     "player_state_commands": {
       "ref": null,
@@ -4778,7 +4796,7 @@
     },
     "power_desc": {
       "ref": "power",
-      "declared": "src/config_magic.c:463"
+      "declared": "src/config_magic.c:465"
     },
     "room_desc": {
       "ref": "room",
@@ -4786,7 +4804,7 @@
     },
     "shot_desc": {
       "ref": "shot",
-      "declared": "src/config_magic.c:462"
+      "declared": "src/config_magic.c:464"
     },
     "slab_desc": {
       "ref": "slab",
@@ -4794,7 +4812,7 @@
     },
     "spell_desc": {
       "ref": "spell",
-      "declared": "src/config_magic.c:461"
+      "declared": "src/config_magic.c:463"
     },
     "trap_desc": {
       "ref": "trap",
@@ -7976,7 +7994,7 @@
               "parse": "value_function",
               "assign": "assign_reinitialise_rooms",
               "source": "src/config_terrain.c:163",
-              "doc": "Algorithm used to compute room capacity:\nslabs_all_only            - One capacity per slab.\nslabs_all_wth_effcncy     - Capacity is reduced when the room is less effecient.\nslabs_no_min_wth_effcncy  - Same as above, but without a minimum capacity of 1.\nslabs_div2_wth_effcncy    - Capacity is reduced by room effeciency, then divided by two.\nslabs_div2_nomin_effcncy  - Same as above, but without a minimum capacity of 1.\nslabs_mul2_wth_effcncy    - Capacity is reduced by room effeciency, then multiplied by two.\nslabs_pow2_wth_effcncy    - Capacity is reduced by the square of room effeciency, ie 50% efficient means 25% capacity.\ngold_slabs_wth_effcncy    - Capacity is reduced by room effeciency, then multiplied by gold hoard types (5).\ngold_slabs_full           - One capacity per slab, then multiplied by gold hoard types.\ngold_slabs_div2           - One capacity per slab, then multiplied by gold hoard types, then divided by two.\nnone                      - No capacity.\nAccepts Lua functions to set max capacity.",
+              "doc": "Algorithm used to compute room capacity:\nslabs_all_only            - One capacity per slab.\nslabs_all_wth_effcncy     - Capacity is reduced when the room is less efficient.\nslabs_no_min_wth_effcncy  - Same as above, but without a minimum capacity of 1.\nslabs_div2_wth_effcncy    - Capacity is reduced by room efficiency, then divided by two.\nslabs_div2_nomin_effcncy  - Same as above, but without a minimum capacity of 1.\nslabs_mul2                - Two capacity per slab.\nslabs_mul2_wth_effcncy    - Capacity is reduced by room efficiency, then multiplied by two.\nslabs_pow2_wth_effcncy    - Capacity is reduced by the square of room efficiency, ie 50% efficient means 25% capacity.\ngold_slabs_wth_effcncy    - Capacity is reduced by room efficiency, then multiplied by gold hoard types (5).\ngold_slabs_full           - One capacity per slab, then multiplied by gold hoard types.\nnone                      - No capacity.\nAccepts Lua functions to set max capacity.",
               "doc_source": "fxdata",
               "confidence": "full"
             },
@@ -8102,14 +8120,14 @@
     {
       "file": "objects.cfg",
       "format": "cfg",
-      "loader": "src/config_objects.c:194",
+      "loader": "src/config_objects.c:207",
       "sections": [
         {
           "name": "object",
           "numbered": true,
           "max": 2000,
           "max_symbol": "OBJECT_TYPES_MAX",
-          "source": "src/config_objects.c:142",
+          "source": "src/config_objects.c:155",
           "doc": null,
           "list": null,
           "override": "per_key: a full (non-partial) load first resets every item to the table defaults; a partial layer only changes the keys it contains",
@@ -8127,7 +8145,7 @@
               ],
               "parse": "value_name",
               "assign": "assign_null",
-              "source": "src/config_objects.c:85",
+              "source": "src/config_objects.c:93",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -8150,7 +8168,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:86",
+              "source": "src/config_objects.c:94",
               "doc": "Genre determines how units interact with the object.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8174,7 +8192,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:87",
+              "source": "src/config_objects.c:95",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -8193,8 +8211,27 @@
               ],
               "parse": "value_flagsfield",
               "assign": "assign_default",
-              "source": "src/config_objects.c:88",
+              "source": "src/config_objects.c:96",
               "doc": "Possible properties: EXISTS_ONLY_IN_ROOM, DESTROYED_ON_ROOM_CLAIM, CHOWNED_ON_ROOM_CLAIM, DESTROYED_ON_ROOM_PLACE, BUOYANT, BEATING, HEART, HOLD_IN_HAND, IGNORED_BY_IMPS, SLAPPABLE.\nSpace separated flag names (or a number, or NONE). 'NAME 0' / 'NAME 1' clears/sets a single flag.",
+              "doc_source": "fxdata",
+              "confidence": "full"
+            },
+            {
+              "name": "COLLISION",
+              "whole_line": true,
+              "repeat": false,
+              "args": [
+                {
+                  "type": "flags",
+                  "enum": "collision_flags_commands",
+                  "default": 0,
+                  "label": "collision_flags"
+                }
+              ],
+              "parse": "value_flagsfield",
+              "assign": "assign_default",
+              "source": "src/config_objects.c:97",
+              "doc": "What the collision box blocks: BLOCK_CREATURES (movement), BLOCK_SHOTS (all shots stop at it), BLOCK_SIGHT (creature vision). Increase Size_XY for a larger collision box.\nSpace separated flag names (or a number, or NONE). 'NAME 0' / 'NAME 1' clears/sets a single flag.",
               "doc_source": "fxdata",
               "confidence": "full"
             },
@@ -8211,7 +8248,7 @@
               ],
               "parse": "value_animid",
               "assign": "assign_animid",
-              "source": "src/config_objects.c:89",
+              "source": "src/config_objects.c:98",
               "doc": "The sprite number or custom sprite name that sets the looks.\nBe sure the number in `[object250]`, in this example 250, is unique and also does not overwrite an object from `fxdata/objects.cfg` you will use on your campaign. The exact name to use for the `AnimationID` should be provided on the download, if not, find it in the `sprites.json` inside `unicorn.zip`. (wiki: How-to-add-custom-Creatures)",
               "doc_source": "both",
               "confidence": "full"
@@ -8229,7 +8266,7 @@
               ],
               "parse": "value_animid",
               "assign": "assign_animid",
-              "source": "src/config_objects.c:90",
+              "source": "src/config_objects.c:99",
               "doc": "The sprite number or custom sprite name that sets the looks for the object when in keeper hand. Defaults to AnimationID when 0.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8251,7 +8288,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:91",
+              "source": "src/config_objects.c:100",
               "doc": "When the object has an animation, how fast it goes.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8273,7 +8310,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:92",
+              "source": "src/config_objects.c:101",
               "doc": "If you can interact with the object, the floorspace of the hitbox.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8295,7 +8332,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:93",
+              "source": "src/config_objects.c:102",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -8317,7 +8354,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:94",
+              "source": "src/config_objects.c:103",
               "doc": "If you can interact with the object, the height of the hitbox.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8339,7 +8376,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:95",
+              "source": "src/config_objects.c:104",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -8361,7 +8398,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:96",
+              "source": "src/config_objects.c:105",
               "doc": "If the object gets destroyed when touching any liquid, water or lava.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8383,8 +8420,46 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:97",
+              "source": "src/config_objects.c:106",
               "doc": "If the object gets destroyed when touching lava.",
+              "doc_source": "fxdata",
+              "confidence": "full"
+            },
+            {
+              "name": "LAVADESTROYEFFECT",
+              "whole_line": false,
+              "repeat": false,
+              "args": [
+                {
+                  "type": "effect_or_element",
+                  "default": 17,
+                  "default_symbol": "TngEff_HarmlessGas2",
+                  "label": "lava_burn_effect"
+                }
+              ],
+              "parse": "value_effOrEffEl",
+              "assign": "assign_default",
+              "source": "src/config_objects.c:107",
+              "doc": "The effect or effect element that spawns when it is destroyed by lava. NULL for none. If omitted, uses EFFECT_HARMLESS_GAS_2.\nEffect name, effect element name or number (effect_or_effect_element_id).",
+              "doc_source": "fxdata",
+              "confidence": "full"
+            },
+            {
+              "name": "WATERDESTROYEFFECT",
+              "whole_line": false,
+              "repeat": false,
+              "args": [
+                {
+                  "type": "effect_or_element",
+                  "default": 21,
+                  "default_symbol": "TngEff_Drip3",
+                  "label": "water_splash_effect"
+                }
+              ],
+              "parse": "value_effOrEffEl",
+              "assign": "assign_default",
+              "source": "src/config_objects.c:108",
+              "doc": "The effect or effect element that spawns when it is destroyed by water. NULL for none. If omitted, uses EFFECT_DRIP_3.\nEffect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": "fxdata",
               "confidence": "full"
             },
@@ -8405,8 +8480,46 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:98",
+              "source": "src/config_objects.c:109",
               "doc": "The hitpoints of the object.",
+              "doc_source": "fxdata",
+              "confidence": "full"
+            },
+            {
+              "name": "DESTRUCTIBLE",
+              "whole_line": false,
+              "repeat": false,
+              "args": [
+                {
+                  "type": "int",
+                  "min": 0,
+                  "max": 1,
+                  "default": 0,
+                  "label": "destructible"
+                }
+              ],
+              "parse": "value_default",
+              "assign": "assign_default",
+              "source": "src/config_objects.c:110",
+              "doc": "Can the object be damaged and destroyed. 0 it can not, 1 it can.",
+              "doc_source": "fxdata",
+              "confidence": "full"
+            },
+            {
+              "name": "DESTROYEDEFFECT",
+              "whole_line": false,
+              "repeat": false,
+              "args": [
+                {
+                  "type": "effect_or_element",
+                  "default": 0,
+                  "label": "destroyed_effect"
+                }
+              ],
+              "parse": "value_effOrEffEl",
+              "assign": "assign_default",
+              "source": "src/config_objects.c:111",
+              "doc": "Effect shown when the object runs out of health and is destroyed. Takes the name of the effect or effect element, see 'effects.toml'.\nEffect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": "fxdata",
               "confidence": "full"
             },
@@ -8427,7 +8540,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:99",
+              "source": "src/config_objects.c:112",
               "doc": "The speed to which it falls. Set to 0 to make it float.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8458,7 +8571,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:100",
+              "source": "src/config_objects.c:113",
               "doc": "How quickly an objects speeds up or slows down when pushed. Friction, air resistance. 0..255.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8480,7 +8593,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:102",
+              "source": "src/config_objects.c:115",
               "doc": "If it changes brightness when a light shines on it. 0: disabled:, 1: enabled.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8502,7 +8615,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:103",
+              "source": "src/config_objects.c:116",
               "doc": "The light the object gives off. 0~255.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8520,7 +8633,7 @@
               ],
               "parse": "value_stltocoord",
               "assign": "assign_default",
-              "source": "src/config_objects.c:104",
+              "source": "src/config_objects.c:117",
               "doc": "The range of the light in subtiles. 0~255.\nGiven in subtiles; stored multiplied by COORD_PER_STL.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8542,7 +8655,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:105",
+              "source": "src/config_objects.c:118",
               "doc": "The type of light. 0: disabled, 1: enabled.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8560,7 +8673,7 @@
               ],
               "parse": "value_icon",
               "assign": "assign_icon",
-              "source": "src/config_objects.c:106",
+              "source": "src/config_objects.c:119",
               "doc": "The icon that represents the object on the map. -1 is used for custom.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8578,7 +8691,7 @@
               ],
               "parse": "value_icon",
               "assign": "assign_icon",
-              "source": "src/config_objects.c:107",
+              "source": "src/config_objects.c:120",
               "doc": "The icon that represents the object in the hand.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8609,7 +8722,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:108",
+              "source": "src/config_objects.c:121",
               "doc": "Position of the 'PowerGrab' sprite relative to the hand sprite when picked up.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8636,7 +8749,7 @@
               ],
               "parse": "value_stringId",
               "assign": "assign_default",
-              "source": "src/config_objects.c:110",
+              "source": "src/config_objects.c:123",
               "doc": "Language-specific name of the object, as index in translation strings file. -1 for tooltip from other source.\nSet second param to '1' to hide it when tooltips are off (F8).\nText string id (number or translation alias).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8658,7 +8771,7 @@
               ],
               "parse": "value_sound_id",
               "assign": "assign_default",
-              "source": "src/config_objects.c:112",
+              "source": "src/config_objects.c:125",
               "doc": "Sound played when within hearing range in possession.\nSound number, sound name registered in sounds.cfg, or an audio file path.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8677,7 +8790,7 @@
               ],
               "parse": "value_function",
               "assign": "assign_default",
-              "source": "src/config_objects.c:113",
+              "source": "src/config_objects.c:126",
               "doc": "Function that should be executed to update the object.\nUPDATE_DUNGEON_HEART, UPDATE_CALL_TO_ARMS, UPDATE_ARMOUR, UPDATE_OBJECT_SCALE, UPDATE_POWER_SIGHT, UPDATE_POWER_LIGHTNING, NULL.\nor a lua function that follows the template in fxdata/lua/config-api/objects-templates.lua",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8700,7 +8813,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:114",
+              "source": "src/config_objects.c:127",
               "doc": "How the object is rendered. Default is 2.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8722,7 +8835,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:115",
+              "source": "src/config_objects.c:128",
               "doc": "What happens to the object when the slab is reordered. 1: Delete when no space, 2: Always Delete, 3: Always Keep.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8744,7 +8857,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:116",
+              "source": "src/config_objects.c:129",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -8766,7 +8879,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:117",
+              "source": "src/config_objects.c:130",
               "doc": "Initial state, only used for chickens.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8788,7 +8901,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:118",
+              "source": "src/config_objects.c:131",
               "doc": "Randomizes the frame at wich each anim starts, so multiple objects don't all make the same movement at same time.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8806,7 +8919,7 @@
               ],
               "parse": "value_transpflg",
               "assign": "assign_default",
-              "source": "src/config_objects.c:119",
+              "source": "src/config_objects.c:132",
               "doc": "Makes object transparant in different ways. Range: 0~3, where 3 is both 1 and 2 together.\nStored shifted left by 4 bits.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8824,7 +8937,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_objects.c:120",
+              "source": "src/config_objects.c:133",
               "doc": "Beam effect during destruction.\nEffect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8842,7 +8955,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_objects.c:121",
+              "source": "src/config_objects.c:134",
               "doc": "Particle effect during destruction.\nEffect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8860,7 +8973,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_objects.c:122",
+              "source": "src/config_objects.c:135",
               "doc": "Explosion effect after destruction.\nEffect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8878,7 +8991,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_objects.c:123",
+              "source": "src/config_objects.c:136",
               "doc": "Effect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": null,
               "confidence": "full"
@@ -8900,7 +9013,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:124",
+              "source": "src/config_objects.c:137",
               "doc": "Used to calculate the spacing to draw the beam effect.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8933,7 +9046,7 @@
               ],
               "parse": "value_sound_id",
               "assign": "assign_default",
-              "source": "src/config_objects.c:125",
+              "source": "src/config_objects.c:138",
               "doc": "Sound played along the beam effect during destruction.\nSound number, sound name registered in sounds.cfg, or an audio file path.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8951,7 +9064,7 @@
               ],
               "parse": "value_animid",
               "assign": "assign_animid",
-              "source": "src/config_objects.c:127",
+              "source": "src/config_objects.c:140",
               "doc": "Sprite number for a secondary sprite drawn on top of the first one",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8973,7 +9086,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:128",
+              "source": "src/config_objects.c:141",
               "doc": "The speed of the flame animation",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -8995,7 +9108,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:129",
+              "source": "src/config_objects.c:142",
               "doc": "The size of the secondary sprite. Assume 300 is a normal size.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9044,7 +9157,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:130",
+              "source": "src/config_objects.c:143",
               "doc": "Position of the secondary sprite compared to the first one. First x,y for possession, then x,y in normal view.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9062,7 +9175,7 @@
               ],
               "parse": "value_transpflg",
               "assign": "assign_default",
-              "source": "src/config_objects.c:134",
+              "source": "src/config_objects.c:147",
               "doc": "Flame can have a different transparency from main object.\nStored shifted left by 4 bits.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9084,42 +9197,10 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_objects.c:135",
+              "source": "src/config_objects.c:148",
               "doc": "Unknown light properties. Possible flag values 0~255, where powers of 2 are unique properties.",
               "doc_source": "fxdata",
               "confidence": "full"
-            },
-            {
-              "name": "LavaDestroyEffect",
-              "whole_line": false,
-              "repeat": false,
-              "args": [
-                {
-                  "type": "int"
-                }
-              ],
-              "parse": null,
-              "assign": null,
-              "source": null,
-              "doc": "The effect or effect element that spawns when it is destroyed by lava. Defaults to EFFECT_HARMLESS_GAS_2.\nPresent in the shipped files but the name does not appear anywhere in the C source tree, so this version of the game ignores it (likely added or removed in another version); type guessed from values.",
-              "doc_source": "fxdata",
-              "confidence": "unknown"
-            },
-            {
-              "name": "WaterDestroyEffect",
-              "whole_line": false,
-              "repeat": false,
-              "args": [
-                {
-                  "type": "int"
-                }
-              ],
-              "parse": null,
-              "assign": null,
-              "source": null,
-              "doc": "The effect or effect element that spawns when it is destroyed by water. Defaults to EFFECT_DRIP_3.\nPresent in the shipped files but the name does not appear anywhere in the C source tree, so this version of the game ignores it (likely added or removed in another version); type guessed from values.",
-              "doc_source": "fxdata",
-              "confidence": "unknown"
             }
           ]
         }
@@ -9129,14 +9210,14 @@
     {
       "file": "trapdoor.cfg",
       "format": "cfg",
-      "loader": "src/config_trapdoor.c:427",
+      "loader": "src/config_trapdoor.c:429",
       "sections": [
         {
           "name": "trap",
           "numbered": true,
           "max": 2000,
           "max_symbol": "TRAPDOOR_TYPES_MAX",
-          "source": "src/config_trapdoor.c:371",
+          "source": "src/config_trapdoor.c:373",
           "doc": null,
           "list": null,
           "override": "per_key: a full (non-partial) load first resets every item to the table defaults; a partial layer only changes the keys it contains",
@@ -9154,7 +9235,7 @@
               ],
               "parse": "value_name",
               "assign": "assign_null",
-              "source": "src/config_trapdoor.c:296",
+              "source": "src/config_trapdoor.c:297",
               "doc": "Name is the trap identifier which should be used in level script.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9176,7 +9257,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:297",
+              "source": "src/config_trapdoor.c:298",
               "doc": "Number of workshop tiles needed in dungeon to build trap.\n0: Any workshop. 1: 10 or more. 2: 17 or more. 3: 26 or more. 4: 37 or more.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9198,7 +9279,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:298",
+              "source": "src/config_trapdoor.c:299",
               "doc": "Amount of workshop points it takes to create it. See creature workshop skill.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9220,7 +9301,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:299",
+              "source": "src/config_trapdoor.c:300",
               "doc": "How many time a trap can trigger. Set at 255 for infinite shots.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9242,7 +9323,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:300",
+              "source": "src/config_trapdoor.c:301",
               "doc": "Delay in game turns between each shot.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9264,7 +9345,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:301",
+              "source": "src/config_trapdoor.c:302",
               "doc": "Gold revenue when selling this trap.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9282,7 +9363,7 @@
               ],
               "parse": "value_stringId",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:302",
+              "source": "src/config_trapdoor.c:303",
               "doc": "Language-specific name of the trap, as index in translation strings file.\nText string id (number or translation alias).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9300,7 +9381,7 @@
               ],
               "parse": "value_stringId",
               "assign": "assign_tooltip_idx_trap",
-              "source": "src/config_trapdoor.c:303",
+              "source": "src/config_trapdoor.c:304",
               "doc": "Language-specific description of the trap, shown as tooltip.\nText string id (number or translation alias).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9323,7 +9404,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_crate_trap",
-              "source": "src/config_trapdoor.c:304",
+              "source": "src/config_trapdoor.c:305",
               "doc": "Crate object model which stores this trap before it is deployed.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9347,7 +9428,7 @@
               ],
               "parse": "value_icon",
               "assign": "assign_icon",
-              "source": "src/config_trapdoor.c:305",
+              "source": "src/config_trapdoor.c:306",
               "doc": "Sprite with big size and medium size icon of the trap.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9365,7 +9446,7 @@
               ],
               "parse": "value_icon",
               "assign": "assign_icon_update_trap_tab",
-              "source": "src/config_trapdoor.c:307",
+              "source": "src/config_trapdoor.c:308",
               "doc": "Sprite for mouse, used when placing the trap.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9387,7 +9468,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_panel_tab_idx_trap",
-              "source": "src/config_trapdoor.c:308",
+              "source": "src/config_trapdoor.c:309",
               "doc": "Position of the trap in the panel, 0 is hidden, 1-16 first page, 17-32 second page. Place in 4x4 grid.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9410,7 +9491,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:309",
+              "source": "src/config_trapdoor.c:310",
               "doc": "How to trigger the trap.\nLINE_OF_SIGHT_90: Line of sight 90 degrees.\nPRESSURE_SLAB: Pressure activated (tile).\nLINE_OF_SIGHT: Line of sight.\nPRESSURE_SUBTILE: Pressure activated (subtile).\nALWAYS: Whenever after reloading.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9433,7 +9514,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:310",
+              "source": "src/config_trapdoor.c:311",
               "doc": "Type of effect on activation.\nNONE: No effect. Can be usefull when combining with ActivationLuaFunc to still do something.\nHEAD_FOR_TARGET_90: Trap shot head for target.\nEFFECT_ON_TRAP: Trap effect.\nSHOT_ON_TRAP: Trap shot stay on trap.\nSLAB_CHANGE: Change the slab into another slab type.\nCREATURE_SHOT: Shoot like a creature would.\nCREATURE_SPAWN: Spawns a creature.\nPOWER: Keeper spell.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9451,7 +9532,7 @@
               ],
               "parse": "value_function",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:311",
+              "source": "src/config_trapdoor.c:312",
               "doc": "Lua function that executes when the trap activates. Works together with the ActivationType effect. See fxdata/lua/config-api/trapdoor-templates.lua for the template and more info.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9469,7 +9550,7 @@
               ],
               "parse": "value_activationeffect",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:312",
+              "source": "src/config_trapdoor.c:313",
               "doc": "The shot/effect/slab/creature/keeper power, based on the Activation Type. Accepts both names and numbers.\nNumber, or a name looked up according to ActivationType (effect, shot, effect element, ...).",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -9487,7 +9568,7 @@
               ],
               "parse": "value_min1",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:313",
+              "source": "src/config_trapdoor.c:314",
               "doc": "if ActivationType is POWER, what level the power should be cast at, for CREATURE, what level the creature should be spawned at.\nStored as value-1 (minimum 0).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9505,7 +9586,7 @@
               ],
               "parse": "value_animid",
               "assign": "assign_refresh_trap_anim_anim_id",
-              "source": "src/config_trapdoor.c:314",
+              "source": "src/config_trapdoor.c:315",
               "doc": "The ID of the sprite used for the animation.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9523,7 +9604,7 @@
               ],
               "parse": "value_animid",
               "assign": "assign_refresh_trap_anim_anim_id",
-              "source": "src/config_trapdoor.c:315",
+              "source": "src/config_trapdoor.c:316",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -9541,7 +9622,7 @@
               ],
               "parse": "value_animid",
               "assign": "assign_refresh_trap_anim_anim_id",
-              "source": "src/config_trapdoor.c:316",
+              "source": "src/config_trapdoor.c:317",
               "doc": "The ID of trap while it cannot shoot yet for because it just shot. Leave at 0 to use AnimationID.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9559,7 +9640,7 @@
               ],
               "parse": "value_animid",
               "assign": "assign_animid",
-              "source": "src/config_trapdoor.c:317",
+              "source": "src/config_trapdoor.c:318",
               "doc": "The ID for the animation as the trap triggers.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9581,7 +9662,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_refresh_trap_anim",
-              "source": "src/config_trapdoor.c:318",
+              "source": "src/config_trapdoor.c:319",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -9603,7 +9684,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_multiple_refresh_trap_anim",
-              "source": "src/config_trapdoor.c:319",
+              "source": "src/config_trapdoor.c:320",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -9625,7 +9706,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_refresh_trap_anim",
-              "source": "src/config_trapdoor.c:320",
+              "source": "src/config_trapdoor.c:321",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -9647,7 +9728,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_refresh_trap_anim",
-              "source": "src/config_trapdoor.c:321",
+              "source": "src/config_trapdoor.c:322",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -9669,7 +9750,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_refresh_trap_anim",
-              "source": "src/config_trapdoor.c:322",
+              "source": "src/config_trapdoor.c:323",
               "doc": "Unanimated means the Model animation does not loop.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9690,7 +9771,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:323",
+              "source": "src/config_trapdoor.c:324",
               "doc": "If the trap is visible before getting triggered.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9712,7 +9793,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:324",
+              "source": "src/config_trapdoor.c:325",
               "doc": "Can the trap be triggered by activating it. Set to 1 to activate by slap, set to 2 to make it target nearest enemy in range on slap.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9734,7 +9815,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:325",
+              "source": "src/config_trapdoor.c:326",
               "doc": "Will there be an event message when the trap is triggered.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9756,7 +9837,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:326",
+              "source": "src/config_trapdoor.c:327",
               "doc": "Amount of hit points the trap have.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9778,7 +9859,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:327",
+              "source": "src/config_trapdoor.c:328",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -9800,7 +9881,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:328",
+              "source": "src/config_trapdoor.c:329",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -9831,7 +9912,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:329",
+              "source": "src/config_trapdoor.c:330",
               "doc": "The size of the hitbox of the trap, floorspace and height.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9853,7 +9934,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:331",
+              "source": "src/config_trapdoor.c:332",
               "doc": "Controls which things will be affected by the AreaDamage of the spell (1~8), see magic.cfg.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9871,7 +9952,7 @@
               ],
               "parse": "value_stltocoord",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:332",
+              "source": "src/config_trapdoor.c:333",
               "doc": "Given in subtiles; stored multiplied by COORD_PER_STL.",
               "doc_source": null,
               "confidence": "full"
@@ -9893,7 +9974,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:333",
+              "source": "src/config_trapdoor.c:334",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -9915,7 +9996,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:334",
+              "source": "src/config_trapdoor.c:335",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -9933,7 +10014,7 @@
               ],
               "parse": "value_transpflg",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:335",
+              "source": "src/config_trapdoor.c:336",
               "doc": "Makes object transparent in different ways. Range: 0~3, where 3 is both 1 and 2 together.\nStored shifted left by 4 bits.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9973,7 +10054,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:336",
+              "source": "src/config_trapdoor.c:337",
               "doc": "Direction or magnitude of the shot fired by the trap.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -9995,7 +10076,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:339",
+              "source": "src/config_trapdoor.c:340",
               "doc": "Can the trap be destroyed by attacking it. If 1 it can by any attack, 0 only by units with 'DISARM ability', -1 by nobody.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10017,8 +10098,27 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:340",
+              "source": "src/config_trapdoor.c:341",
               "doc": "Will the trap trigger a shot when destroyed. If 0 it will not, 1 it will when attacked, 2 it even will when disarmed.",
+              "doc_source": "fxdata",
+              "confidence": "full"
+            },
+            {
+              "name": "COLLISION",
+              "whole_line": true,
+              "repeat": false,
+              "args": [
+                {
+                  "type": "flags",
+                  "enum": "collision_flags_commands",
+                  "default": 0,
+                  "label": "collision_flags"
+                }
+              ],
+              "parse": "value_flagsfield",
+              "assign": "assign_default",
+              "source": "src/config_trapdoor.c:342",
+              "doc": "What the collision box blocks: BLOCK_CREATURES (movement), BLOCK_SHOTS (all shots stop at it), BLOCK_SIGHT (creature vision). Increase ThingSize for a larger collision box.\nSpace separated flag names (or a number, or NONE). 'NAME 0' / 'NAME 1' clears/sets a single flag.",
               "doc_source": "fxdata",
               "confidence": "full"
             },
@@ -10039,7 +10139,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:341",
+              "source": "src/config_trapdoor.c:343",
               "doc": "Will make it impossible to sell.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10061,7 +10161,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:342",
+              "source": "src/config_trapdoor.c:344",
               "doc": "If set to 1 allows the trap to be placed on bridges.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10101,7 +10201,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:343",
+              "source": "src/config_trapdoor.c:345",
               "doc": "Place where a shot fired by the trap originates, relative to trap position.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10124,7 +10224,7 @@
               ],
               "parse": "value_sound_id",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:346",
+              "source": "src/config_trapdoor.c:348",
               "doc": "Index of the sound to play when placing the trap.\nSound number, sound name registered in sounds.cfg, or an audio file path.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10147,7 +10247,7 @@
               ],
               "parse": "value_sound_id",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:347",
+              "source": "src/config_trapdoor.c:349",
               "doc": "Index of the sound to play when trap is triggered.\nSound number, sound name registered in sounds.cfg, or an audio file path.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10166,7 +10266,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:348",
+              "source": "src/config_trapdoor.c:350",
               "doc": "Effect shown upon destruction of the trap if destructible was enabled. Takes the name of the effect or effect element, see 'effects.toml'.\nEffect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10188,7 +10288,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:349",
+              "source": "src/config_trapdoor.c:351",
               "doc": "If set the trap is on 'reloading phase' at placement, value defines how long in game turns before it can start shooting.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10210,7 +10310,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:350",
+              "source": "src/config_trapdoor.c:352",
               "doc": "If set to 1 allows the trap to be placed anywhere on a slab. This results in up to 9 traps per tile.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10228,7 +10328,7 @@
               ],
               "parse": "value_animid",
               "assign": "assign_refresh_trap_anim_anim_id",
-              "source": "src/config_trapdoor.c:351",
+              "source": "src/config_trapdoor.c:353",
               "doc": "Sprite number for a secondary sprite drawn on top of the first one. Not shown on depleted traps.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10250,7 +10350,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:352",
+              "source": "src/config_trapdoor.c:354",
               "doc": "The speed of the flame animation.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10272,7 +10372,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:353",
+              "source": "src/config_trapdoor.c:355",
               "doc": "The size of the secondary sprite. Assume 300 is a normal size.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10321,7 +10421,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:354",
+              "source": "src/config_trapdoor.c:356",
               "doc": "Position of the secondary sprite compared to the first one. First x-y for possession, then x-y in normal view.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10339,7 +10439,7 @@
               ],
               "parse": "value_transpflg",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:358",
+              "source": "src/config_trapdoor.c:360",
               "doc": "Flame can have a different transparency from main object.\nStored shifted left by 4 bits.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10360,7 +10460,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:359",
+              "source": "src/config_trapdoor.c:361",
               "doc": "Allows the trap to be triggered by invisible creatures.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10382,7 +10482,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:360",
+              "source": "src/config_trapdoor.c:362",
               "doc": "Place the trap immediately without needing imps to drag the crate to arm it.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10404,7 +10504,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:361",
+              "source": "src/config_trapdoor.c:363",
               "doc": "Destroy the trap once it runs out of Shots.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10426,7 +10526,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:362",
+              "source": "src/config_trapdoor.c:364",
               "doc": "Set to a number between 0 and 255 and it will increment scriptflag TRAP#_ACTIVATED when triggered, with # being the value.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10444,7 +10544,7 @@
               ],
               "parse": "value_function",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:363",
+              "source": "src/config_trapdoor.c:365",
               "doc": "Function that should be executed to update the trap.\nFollows the template in fxdata/lua/config-api/trapdoor-templates.lua",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10456,7 +10556,7 @@
           "numbered": true,
           "max": 2000,
           "max_symbol": "TRAPDOOR_TYPES_MAX",
-          "source": "src/config_trapdoor.c:284",
+          "source": "src/config_trapdoor.c:285",
           "doc": null,
           "list": null,
           "override": "per_key: a full (non-partial) load first resets every item to the table defaults; a partial layer only changes the keys it contains",
@@ -10474,7 +10574,7 @@
               ],
               "parse": "value_name",
               "assign": "assign_null",
-              "source": "src/config_trapdoor.c:259",
+              "source": "src/config_trapdoor.c:260",
               "doc": "Name is the door identifier which should be used in level script.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10493,7 +10593,7 @@
               ],
               "parse": "value_stringId",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:260",
+              "source": "src/config_trapdoor.c:261",
               "doc": "Language-specific name of the door, as index in translation strings file.\nText string id (number or translation alias).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10512,7 +10612,7 @@
               ],
               "parse": "value_stringId",
               "assign": "assign_tooltip_idx_door",
-              "source": "src/config_trapdoor.c:261",
+              "source": "src/config_trapdoor.c:262",
               "doc": "Language-specific description of the door, shown as tooltip.\nText string id (number or translation alias).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10536,7 +10636,7 @@
               ],
               "parse": "value_icon",
               "assign": "assign_icon",
-              "source": "src/config_trapdoor.c:262",
+              "source": "src/config_trapdoor.c:263",
               "doc": "Sprite with big size and medium size icon of the door.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10554,7 +10654,7 @@
               ],
               "parse": "value_icon",
               "assign": "assign_icon_update_trap_tab",
-              "source": "src/config_trapdoor.c:264",
+              "source": "src/config_trapdoor.c:265",
               "doc": "Sprite for mouse, used when placing the door.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10574,7 +10674,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_panel_tab_idx_door",
-              "source": "src/config_trapdoor.c:265",
+              "source": "src/config_trapdoor.c:266",
               "doc": "Position of the door in the panel, 0 is hidden, 1-16 first page, 17-32 second page. Place in 4x4 grid.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10597,7 +10697,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_crate_door",
-              "source": "src/config_trapdoor.c:266",
+              "source": "src/config_trapdoor.c:267",
               "doc": "Crate object model which stores this door before it is deployed.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10619,7 +10719,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:267",
+              "source": "src/config_trapdoor.c:268",
               "doc": "Number of workshop tiles needed in dungeon to build door.\n0: Any workshop. 1: More(!) than 9 (3 squared). 2: More than 16 (4 squared). Etc.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10641,7 +10741,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:268",
+              "source": "src/config_trapdoor.c:269",
               "doc": "Amount of workshop points it takes to create it. See creature workshop skill.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10663,7 +10763,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_update_door_stats",
-              "source": "src/config_trapdoor.c:269",
+              "source": "src/config_trapdoor.c:270",
               "doc": "Amount of hit points the door have.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10697,7 +10797,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:270",
+              "source": "src/config_trapdoor.c:271",
               "doc": "Slabs used for the door, first is horizontal and second is vertical.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10719,7 +10819,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:272",
+              "source": "src/config_trapdoor.c:273",
               "doc": "Self-explanatory, but setting the value too low may cause issues with creatures getting stuck while waiting for the door to open.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10738,8 +10838,8 @@
               ],
               "parse": "value_flagsfield",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:273",
-              "doc": "Special properties of door - options:\nSECRET Hidden to enemies, but can be spotted when looking closely, or when your own units open it with the enemy looking.\nTHICK this door is 3 subtiles thick instead of the normal 1.\nRESIST_NON_MAGIC if it receives damage from non magical source only 12.5% get applied.\nMIDAS takes gold from owner before it takes damage. One gold prevents the base HP worth of damage.\nSpace separated flag names (or a number, or NONE). 'NAME 0' / 'NAME 1' clears/sets a single flag.",
+              "source": "src/config_trapdoor.c:274",
+              "doc": "Special properties of door - options:\nSECRET Hidden to enemies, but can be spotted when looking closely, or when your own units open it with the enemy looking.\nTHICK this door is 3 subtiles thick instead of the normal 1.\nRESIST_NON_MAGIC if it receives damage from non magical source only 12.5% get applied.\nMIDAS takes gold from owner before it takes damage. One gold prevents the base HP worth of damage.\nINDESTRUCTIBLE door cannot be destroyed by enemies.\nSpace separated flag names (or a number, or NONE). 'NAME 0' / 'NAME 1' clears/sets a single flag.",
               "doc_source": "fxdata",
               "confidence": "full"
             },
@@ -10760,7 +10860,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:274",
+              "source": "src/config_trapdoor.c:275",
               "doc": "Gold revenue when selling this door.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10782,7 +10882,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:275",
+              "source": "src/config_trapdoor.c:276",
               "doc": "Will make it impossible to sell.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10805,7 +10905,7 @@
               ],
               "parse": "value_sound_id",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:276",
+              "source": "src/config_trapdoor.c:277",
               "doc": "Index of the sound to play when placing the door.\nSound number, sound name registered in sounds.cfg, or an audio file path.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10823,7 +10923,7 @@
               ],
               "parse": "value_function",
               "assign": "assign_default",
-              "source": "src/config_trapdoor.c:277",
+              "source": "src/config_trapdoor.c:278",
               "doc": "Function that should be executed to update the door.\nfollows the template in fxdata/lua/config-api/trapdoor-templates.lua",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -10836,14 +10936,14 @@
     {
       "file": "magic.cfg",
       "format": "cfg",
-      "loader": "src/config_magic.c:1265",
+      "loader": "src/config_magic.c:1275",
       "sections": [
         {
           "name": "spell",
           "numbered": true,
           "max": 2000,
           "max_symbol": "MAGIC_ITEMS_MAX",
-          "source": "src/config_magic.c:647",
+          "source": "src/config_magic.c:649",
           "doc": null,
           "list": null,
           "override": "per_key; a full load resets every spell first",
@@ -10860,7 +10960,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:723",
+              "source": "src/config_magic.c:725",
               "doc": "Cures all negative effect and blocks them for a short duration.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -10877,7 +10977,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:737",
+              "source": "src/config_magic.c:739",
               "doc": "Set duration to 0 to make a regular creature.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -10903,7 +11003,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:750",
+              "source": "src/config_magic.c:752",
               "doc": "Determines if the spell affects the caster and the index of the sound sample played.\nThe first argument is 1 if self-casting is enabled, or 0 if it is disabled.\nThe second argument specifies the sound sample index used for self-casting.\nThe third argument specifies the number of consecutive sounds to choose from randomly when self-casting.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -10920,7 +11020,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:777",
+              "source": "src/config_magic.c:787",
               "doc": "Determines whether the spell can be cast on the caster or on a target. 0: caster, 1: target. The caster can also be the target.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -10939,7 +11039,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:790",
+              "source": "src/config_magic.c:800",
               "doc": "The [shot] the spell is taking the stats from.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -10956,7 +11056,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:806",
+              "source": "src/config_magic.c:816",
               "doc": "Effect or 'effectElement' (negative numbers) that is created as the spell. Accepts both names and numbers.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -10977,7 +11077,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:820",
+              "source": "src/config_magic.c:830",
               "doc": "Sprite with big size and medium size icon of the spell.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -10996,7 +11096,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:843",
+              "source": "src/config_magic.c:853",
               "doc": "The [power] the spell is taking the stats from.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -11013,7 +11113,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:866",
+              "source": "src/config_magic.c:876",
               "doc": "Effect or 'effectElement' (negative numbers) surround the target for the duration of the spell. Accepts both names and numbers.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -11032,7 +11132,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:879",
+              "source": "src/config_magic.c:889",
               "doc": "A [spell] can apply one or more of the following effects to the target. For example, 'SPELL_FLIGHT' sets the flag for the 'FLYING' effect.\nAccepts both names and numbers. Use powers of 2 for unique effects and add them up to combine.\n1: SLOW - Halves movement speed and doubles instances cooldowns.\n2: SPEED - Doubles movement speed and halves instances cooldowns. Also boosts job efficiency.\n4: ARMOUR - Increases armour by 25% and prevents 'POWER_LIGHTNING' damage.\n8: REBOUND - Bounces back projectiles (shots) that are not 'REBOUND_IMMUNE' to enemies.\n16: FLYING - Allows movement over lava without taking damage. It affects pathfinding.\n32: INVISIBILITY - Makes the target invisible unless attacking.\n64: SIGHT - Allows the target to detect invisible creatures.\n128: LIGHT - Creates a halo of light around the creature. Cosmetic.\n256: DISEASE - Infects the target with a condition that spreads by contact.\n512: CHICKEN - Transforms the target into a defenseless chicken, vulnerable to hungry creatures that cross its path.\n1024: POISON_CLOUD - Not functional on spells, exists only for immunity.\n2048: FREEZE - Stuns the target, making it unable to move.\n4096: MAD_KILLING - Confuses the target, causing it to potentially attack its own allies.\n8192: FEAR - Causes the target to become momentarily scared, causing it to flee and avoid combat.\n16384: HEAL - Indicates that the spell heals the target. If linked, level-based 'Power' values are used for the amount of health restored.\n32768: TELEPORT - If self-cast, jumps to its next objective or place to fulfill its needs. If cast on a target, jumps it to its lair or flee point.\n65536: TIMEBOMB - Sets a countdown on the target, making it move toward enemies to explode on impact, dealing damage from the linked shot.\n131072: WIND - Not functional on spells, exists only for immunity.\n262144: CLEANSE - Cures effects specified in 'CleanseFlags'.\n524288: SPELL_BLOCKS - Prevents effects from affecting the creature. Must be combined with 'CleanseFlags' to function, has no effect on its own.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -11059,7 +11159,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:915",
+              "source": "src/config_magic.c:925",
               "doc": "The creature it summons, the experience level and the amount of them. Negative experience levels/amounts are relative to summoning creature.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -11076,7 +11176,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:952",
+              "source": "src/config_magic.c:962",
               "doc": "Sets the duration of the CHICKEN transformation transition.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -11093,7 +11193,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:965",
+              "source": "src/config_magic.c:975",
               "doc": "Sets the health amount to recover when HEAL is used without being linked to a power.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -11110,7 +11210,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:978",
+              "source": "src/config_magic.c:988",
               "doc": "Amount of damage the spell inflicts on the target per tick of frequency. Can be negative for healing.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -11127,7 +11227,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:991",
+              "source": "src/config_magic.c:1001",
               "doc": "Frequency at which the damage is applied, in game turns. Set to 0 for damage to apply only once.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -11144,7 +11244,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:1004",
+              "source": "src/config_magic.c:1014",
               "doc": "The duration for which the aura effect is active.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -11161,7 +11261,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:1017",
+              "source": "src/config_magic.c:1027",
               "doc": "The frequency at which the aura effect is applied. Set to 0 for the aura effect to apply a single time.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -11180,7 +11280,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:1030",
+              "source": "src/config_magic.c:1040",
               "doc": "Spell effects to remove from the target. Use the same list as 'SpellFlags'. Accepts both names and numbers.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -11198,7 +11298,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:1066",
+              "source": "src/config_magic.c:1076",
               "doc": "Spell can have special properties to modify its behaviour:\nFIXED_DAMAGE - Damage or healing does not increase based on the creature's level.\nPERCENT_BASED - Damage or healing is based on a percentage of current health instead of a flat value.\nMAX_HEALTH - Damage or healing is based on a percentage of max health instead of a flat value.\nAccepts both names and numbers.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -11210,7 +11310,7 @@
           "numbered": true,
           "max": 2000,
           "max_symbol": "MAGIC_ITEMS_MAX",
-          "source": "src/config_magic.c:294",
+          "source": "src/config_magic.c:296",
           "doc": null,
           "list": null,
           "override": "per_key: a full (non-partial) load first resets every item to the table defaults; a partial layer only changes the keys it contains",
@@ -11228,7 +11328,7 @@
               ],
               "parse": "value_name",
               "assign": "assign_null",
-              "source": "src/config_magic.c:211",
+              "source": "src/config_magic.c:212",
               "doc": "Poison Cloud gas shot doesn't do area damage, instead it creates an effect which applies the area damage.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11250,7 +11350,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:212",
+              "source": "src/config_magic.c:213",
               "doc": "Health of a shot decreases each game turns, so is a meter of how long the shot exists.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11272,7 +11372,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:213",
+              "source": "src/config_magic.c:214",
               "doc": "Direct damage inflicted by the shot when hitting something. For STRENGTH_BASED shots it's a percentage not an absolute value.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11294,7 +11394,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:214",
+              "source": "src/config_magic.c:215",
               "doc": "Magical does normal damage to Magic doors.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11318,7 +11418,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:215",
+              "source": "src/config_magic.c:216",
               "doc": "Grenade shot can affect objects, ie. gold pots.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11358,7 +11458,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:216",
+              "source": "src/config_magic.c:217",
               "doc": "For shots that can damage surrounding area - range, damage and blow.\nThe damage and blow will be at its max only very near to the casting point at distance it will start decaying, until zero is reached at given range.\nBlow is the strength of hit wave which pushes creatures on explosion. Allows negative values.\nRange is in subtiles, damage is in points per turn.\nNote that range and damage are increased with caster exp level.\nFor STRENGTH_BASED shots damage is a percentage. 0 or 100 for normal damage, 50 for half, 200 for double damage.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11380,7 +11480,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:219",
+              "source": "src/config_magic.c:220",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -11399,7 +11499,7 @@
               ],
               "parse": "value_flagsfield",
               "assign": "assign_default",
-              "source": "src/config_magic.c:220",
+              "source": "src/config_magic.c:221",
               "doc": "Shots can get several properties:\nALARMS_UNITS - Draws friendly units to the shot.\nBLOCKS_REBIRTH - Creatures killed with this shot cannot rebirth. They can be resurrected.\nBOULDER - Will explode without harming units immune to boulder.\nCAN_COLLIDE - The shot can collide with other shots.\nDIGGING - Damages earth and walls.\nDISARMING - Damages traps.\nEXPLODE_FLESH - Creatures killed by the shot are blown to bits.\nFIXED_DAMAGE - Does fixed damage value, ignoring caster and target stats.\nGROUP_UP - Causes friendly creatures hit to group up with the caster.\nHIDDEN_PROJECTILE - The created shot animation is not drawn so a custom effect can be used.\nLIFE_DRAIN - Gives caster 50% of damage dealt by ranged shot.\nNAVIGABLE - Flies towards target.\nNEVER_BLOCK - For STRENGTH_BASED shots, has them ignore Defence and Dexterity to always hit.\nNO_AIR_DAMAGE - Health is not removed by movement.\nNO_HIT - Cannot hit the target.\nNO_STUN - Will kill units even with imprisonment on.\nPENETRATING - Shot passes through creatures and things to hit those behind. Set DestroyOnHit to 0.\nREBOUND_IMMUNE - Will pass through Rebound spell.\nSLAPPABLE - Can be slapped.\nSTRENGTH_BASED - Damage calculated from creature strength.\nWIND_IMMUNE - Shot can not be blown away.\nWALL_PIERCE - Shot passes through walls.\nSpace separated flag names (or a number, or NONE). 'NAME 0' / 'NAME 1' clears/sets a single flag.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11421,7 +11521,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:221",
+              "source": "src/config_magic.c:222",
               "doc": "If the target gets pushed when hit by the shot. Accepts negative values.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11440,11 +11540,21 @@
                   "max_symbol": "UINT32_MAX",
                   "default": 0,
                   "label": "firing_sound"
+                },
+                {
+                  "type": "int",
+                  "min": -2147483648,
+                  "min_symbol": "INT32_MIN",
+                  "max": 4294967295,
+                  "max_symbol": "UINT32_MAX",
+                  "default": 0,
+                  "label": "firing_sound_variants",
+                  "parse": "value_default"
                 }
               ],
               "parse": "value_sound_id",
               "assign": "assign_default",
-              "source": "src/config_magic.c:222",
+              "source": "src/config_magic.c:223",
               "doc": "Sound the unit makes it fires the shot.\nSound number, sound name registered in sounds.cfg, or an audio file path.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11467,7 +11577,7 @@
               ],
               "parse": "value_sound_id",
               "assign": "assign_default",
-              "source": "src/config_magic.c:223",
+              "source": "src/config_magic.c:225",
               "doc": "Sound the shot makes while it exists.\nSound number, sound name registered in sounds.cfg, or an audio file path.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11489,8 +11599,8 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:224",
-              "doc": "Number of FiringSounds. Default is 1.",
+              "source": "src/config_magic.c:226",
+              "doc": "Number of FiringSounds. Default is 1, or the count from sounds.cfg if FiringSound is a name.",
               "doc_source": "fxdata",
               "confidence": "full"
             },
@@ -11511,7 +11621,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:225",
+              "source": "src/config_magic.c:227",
               "doc": "Some shots have a maximum range they can hit from (in coords, 256 per subtile).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11529,7 +11639,7 @@
               ],
               "parse": "value_animid",
               "assign": "assign_animid",
-              "source": "src/config_magic.c:226",
+              "source": "src/config_magic.c:228",
               "doc": "The animation used for the shot projectile.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11551,7 +11661,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:227",
+              "source": "src/config_magic.c:229",
               "doc": "The visual size of the projectile.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11575,7 +11685,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:228",
+              "source": "src/config_magic.c:230",
               "doc": "Spell effect to cast on target. Accepts both names and numbers.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11597,7 +11707,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:229",
+              "source": "src/config_magic.c:231",
               "doc": "Bounces a shot off the wall in a specific angle.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11619,7 +11729,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:230",
+              "source": "src/config_magic.c:232",
               "doc": "The actual size of the projectile, the hitbox.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11641,7 +11751,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:231",
+              "source": "src/config_magic.c:233",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -11663,7 +11773,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:232",
+              "source": "src/config_magic.c:234",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -11685,7 +11795,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:233",
+              "source": "src/config_magic.c:235",
               "doc": "The speed by which the projectile falls to the ground.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11703,7 +11813,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_magic.c:234",
+              "source": "src/config_magic.c:236",
               "doc": "Effect or 'effectElement' (negative numbers) around the projectile when it is flying. Accepts both names and numbers.\nEffect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11725,7 +11835,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:235",
+              "source": "src/config_magic.c:237",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -11747,7 +11857,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:236",
+              "source": "src/config_magic.c:238",
               "doc": "If the effect spawns only close around the shot position, or in a large area around it.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11769,7 +11879,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:237",
+              "source": "src/config_magic.c:239",
               "doc": "Effect runs out when shot health counts down. Negative value on health has it start late instead.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11787,7 +11897,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_magic.c:238",
+              "source": "src/config_magic.c:240",
               "doc": "Effect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": null,
               "confidence": "full"
@@ -11820,7 +11930,7 @@
               ],
               "parse": "value_sound_id",
               "assign": "assign_default",
-              "source": "src/config_magic.c:239",
+              "source": "src/config_magic.c:241",
               "doc": "Sound number, sound name registered in sounds.cfg, or an audio file path.",
               "doc_source": null,
               "confidence": "full"
@@ -11838,7 +11948,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_magic.c:241",
+              "source": "src/config_magic.c:243",
               "doc": "The effect or 'effectElement' (negative numbers) that the shot creates when it hits [Creature/Wall/Door/Heart/Water/Lava]. Accepts both names and numbers.\nEffect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -11871,8 +11981,8 @@
               ],
               "parse": "value_sound_id",
               "assign": "assign_default",
-              "source": "src/config_magic.c:242",
-              "doc": "The sound the effect makes when the shot hits something. Number of variants. '600 3' means 600, 601 or 602.\nWithout an effect, Wall/Door/Water/Lava does not make a sound. Use 'EFFECT_DUMMY' if needed.\nSound number, sound name registered in sounds.cfg, or an audio file path.",
+              "source": "src/config_magic.c:244",
+              "doc": "The sound the effect makes when the shot hits something. Number of variants. '600 3' means 600, 601 or 602.\nNames from sounds.cfg already come with their number of variants, but a number behind the name overrides it.\nWithout an effect, Wall/Door/Water/Lava does not make a sound. Use 'EFFECT_DUMMY' if needed.\nSound number, sound name registered in sounds.cfg, or an audio file path.",
               "doc_source": "fxdata",
               "confidence": "full"
             },
@@ -11889,7 +11999,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_magic.c:244",
+              "source": "src/config_magic.c:246",
               "doc": "Effect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": null,
               "confidence": "full"
@@ -11922,7 +12032,7 @@
               ],
               "parse": "value_sound_id",
               "assign": "assign_default",
-              "source": "src/config_magic.c:245",
+              "source": "src/config_magic.c:247",
               "doc": "Sound number, sound name registered in sounds.cfg, or an audio file path.",
               "doc_source": null,
               "confidence": "full"
@@ -11940,7 +12050,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_magic.c:247",
+              "source": "src/config_magic.c:249",
               "doc": "Effect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": null,
               "confidence": "full"
@@ -11973,7 +12083,7 @@
               ],
               "parse": "value_sound_id",
               "assign": "assign_default",
-              "source": "src/config_magic.c:248",
+              "source": "src/config_magic.c:250",
               "doc": "Sound number, sound name registered in sounds.cfg, or an audio file path.",
               "doc_source": null,
               "confidence": "full"
@@ -11991,7 +12101,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_magic.c:250",
+              "source": "src/config_magic.c:252",
               "doc": "Effect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": null,
               "confidence": "full"
@@ -12024,7 +12134,7 @@
               ],
               "parse": "value_sound_id",
               "assign": "assign_default",
-              "source": "src/config_magic.c:251",
+              "source": "src/config_magic.c:253",
               "doc": "Sound number, sound name registered in sounds.cfg, or an audio file path.",
               "doc_source": null,
               "confidence": "full"
@@ -12042,8 +12152,8 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_magic.c:253",
-              "doc": "Works the same as for the other hit effects, but then for digging.\nEffect name, effect element name or number (effect_or_effect_element_id).",
+              "source": "src/config_magic.c:255",
+              "doc": "Works the same as for the other hit effects, but then for digging. Leave empty to take tileset specific values.\nEffect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": "fxdata",
               "confidence": "full"
             },
@@ -12075,7 +12185,7 @@
               ],
               "parse": "value_sound_id",
               "assign": "assign_default",
-              "source": "src/config_magic.c:254",
+              "source": "src/config_magic.c:256",
               "doc": "Sound number, sound name registered in sounds.cfg, or an audio file path.",
               "doc_source": null,
               "confidence": "full"
@@ -12108,7 +12218,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_magic.c:256",
+              "source": "src/config_magic.c:258",
               "doc": "Effect or 'effectElement' (negative numbers) for two effects on, then two effects around the shot when it detonates. Accepts both names and numbers.\nShots with area damage explode whenever. Shots without area damage explode when running out of health, hitting walls or doors, but not when hitting creatures.\nEffect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12126,7 +12236,7 @@
               ],
               "parse": "value_flagsfield",
               "assign": "assign_withstand",
-              "source": "src/config_magic.c:260",
+              "source": "src/config_magic.c:262",
               "doc": "If the shot survives impact on hitting these things: CREATURE - WALL - DOOR - LAVA - WATER - DIG.\nSpace separated flag names (or a number, or NONE). 'NAME 0' / 'NAME 1' clears/sets a single flag.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12148,7 +12258,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:261",
+              "source": "src/config_magic.c:263",
               "doc": "How much you can see through the projectile.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12170,7 +12280,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:262",
+              "source": "src/config_magic.c:264",
               "doc": "Destroys the shot when it hits something.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12192,7 +12302,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:263",
+              "source": "src/config_magic.c:265",
               "doc": "Shooter will get base exp multiplied by the ExperienceForHitting from a specific creature.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12214,7 +12324,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:264",
+              "source": "src/config_magic.c:266",
               "doc": "Target hit by the shot have a frozen animation for a few game turns.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12236,7 +12346,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:265",
+              "source": "src/config_magic.c:267",
               "doc": "If there's too many sounds in game, sounds with a low priority do not get played.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12274,7 +12384,7 @@
               ],
               "parse": "value_stltocoord",
               "assign": "assign_default",
-              "source": "src/config_magic.c:266",
+              "source": "src/config_magic.c:268",
               "doc": "The lighting properties of the shot. Radius, Intensity, Flag.\nGiven in subtiles; stored multiplied by COORD_PER_STL.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12305,7 +12415,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:269",
+              "source": "src/config_magic.c:271",
               "doc": "How quickly a shot speeds up or slows down. Friction, air resistance.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12327,7 +12437,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:271",
+              "source": "src/config_magic.c:273",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -12349,7 +12459,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:272",
+              "source": "src/config_magic.c:274",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -12367,7 +12477,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_magic.c:273",
+              "source": "src/config_magic.c:275",
               "doc": "Effect or 'effectElement' (negative numbers) used with FireLogic 1 or 2. Accepts both names and numbers.\nSHOT_LIGHTNING_BALL & SHOT_GOD_LIGHTNING also uses it.\nEffect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12390,7 +12500,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:274",
+              "source": "src/config_magic.c:276",
               "doc": "Logic used when firing the shot.\n0 Default.\n1 Beam, used for lightning and drain.\n2 Breathe, used for flame breath.\n3 Hail, used for Hail storm.\n4 Lizard.\n5 Volley, similar to default but it fires multiple shots one by one.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12409,7 +12519,7 @@
               ],
               "parse": "value_function",
               "assign": "assign_default",
-              "source": "src/config_magic.c:275",
+              "source": "src/config_magic.c:277",
               "doc": "Logic used after the shot has been fired. Accepts Lua function names.\n0 Default.\n1 Lightning.\n2 Wind.\n3 Grenade.\n4 GodLightning.\n5 Lizard.\n6 GodLightBall.\n7 TrapTNT.\n8 TrapLightning.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12431,7 +12541,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:276",
+              "source": "src/config_magic.c:278",
               "doc": "Distance between the effect on FireLogic 1 or 2. Delay between shots on Firelogic 5.\nSHOT_LIGHTNING_BALL & SHOT_GOD_LIGHTNING also uses it.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12453,7 +12563,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:277",
+              "source": "src/config_magic.c:279",
               "doc": "Quantity of generated effect on FireLogic 2. And amount of projectiles on FireLogic 3 or 5.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12471,7 +12581,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_magic.c:278",
+              "source": "src/config_magic.c:280",
               "doc": "Effect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": null,
               "confidence": "full"
@@ -12504,7 +12614,7 @@
               ],
               "parse": "value_sound_id",
               "assign": "assign_default",
-              "source": "src/config_magic.c:279",
+              "source": "src/config_magic.c:281",
               "doc": "Sound number, sound name registered in sounds.cfg, or an audio file path.",
               "doc_source": null,
               "confidence": "full"
@@ -12522,7 +12632,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_magic.c:281",
+              "source": "src/config_magic.c:283",
               "doc": "Effect or 'effectElement' (negative numbers) shown when hitting a bleeding creature. Accepts both names and numbers.\nNote the frozen effect takes priority over the bleeding effect.\nEffect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12540,7 +12650,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_magic.c:282",
+              "source": "src/config_magic.c:284",
               "doc": "Effect or 'effectElement' (negative numbers) shown when hitting a frozen creature. Accepts both names and numbers.\nNote the frozen effect takes priority over the bleeding effect.\nEffect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12562,7 +12672,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:283",
+              "source": "src/config_magic.c:285",
               "doc": "Frequency at which the shot explodes while travelling, to be used with 'AreaDamage' and 'ExplosionEffects'.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12584,7 +12694,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:284",
+              "source": "src/config_magic.c:286",
               "doc": "How random shot speeds are.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12606,7 +12716,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:285",
+              "source": "src/config_magic.c:287",
               "doc": "How shots are scattered from actual direction horizontally both left and right (in units of angle, 512 is 90 degrees each way, 0 means no scattering).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12628,7 +12738,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:286",
+              "source": "src/config_magic.c:288",
               "doc": "How shots are scattered from actual direction vertically (in units of angle, 512 scatters shots between straight up and straight down, 0 means no scattering).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12646,7 +12756,7 @@
               ],
               "parse": "value_function",
               "assign": "assign_default",
-              "source": "src/config_magic.c:287",
+              "source": "src/config_magic.c:289",
               "doc": "Lua function that executes when the shot hits something. See fxdata/lua/config-api/magic-templates.lua for the template and more info.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12658,7 +12768,7 @@
           "numbered": true,
           "max": 2000,
           "max_symbol": "MAGIC_ITEMS_MAX",
-          "source": "src/config_magic.c:531",
+          "source": "src/config_magic.c:533",
           "doc": null,
           "list": null,
           "override": "per_key: a full (non-partial) load first resets every item to the table defaults; a partial layer only changes the keys it contains",
@@ -12676,7 +12786,7 @@
               ],
               "parse": "value_name",
               "assign": "assign_null",
-              "source": "src/config_magic.c:483",
+              "source": "src/config_magic.c:485",
               "doc": "Internal name of the power, used in script and config files.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12780,7 +12890,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:484",
+              "source": "src/config_magic.c:486",
               "doc": "Power strength at each overload level. Final level only used by creatures.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12874,7 +12984,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:494",
+              "source": "src/config_magic.c:496",
               "doc": "Power cost at each overload level.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12896,7 +13006,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:503",
+              "source": "src/config_magic.c:505",
               "doc": "How long the power remains in effect in game turns.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12915,7 +13025,7 @@
               ],
               "parse": "value_longflagsfield",
               "assign": "assign_default",
-              "source": "src/config_magic.c:504",
+              "source": "src/config_magic.c:506",
               "doc": "Where the power can be casted. Some map-related options are:\nUNREVEALED - normally powers can be casted only on terrain revealed by player, this overrides that restriction.\nREVEALED_TEMP - allow casting on temporarily-revealed tiles, ie. by sight of evil.\nCLAIMABLE - don't allow to cast on tiles which can't be claimed, ie. water, lava, rock.\nALL_TALL - allow casting the spell on all tall terrain types, ie. wall, gold, rock.\nNEUTRL_TALL - allow casting the spell on tall terrain types owned by neutral player, including unowned.\nOWNED_TALL - allow casting the spell on tall terrain types owned by casting player.\nALLIED_TALL - allow casting the spell on tall terrain types owned by allied players.\nENEMY_TALL - allow casting the spell on tall terrain types owned by enemy players.\nALL_GROUND - allow casting the spell on all ground-level terrain types, ie. path, water, lava, claimed ground.\nUNCLMD_GROUND - allow casting the spell on natural ground-level terrain types, ie. path, water, lava.\nNEUTRL_GROUND - allow casting the spell on constructed ground-level terrain types owned by neutral player, ie. claimed ground, rooms.\nOWNED_GROUND - allow casting the spell on constructed ground-level terrain types owned by casting player.\nALLIED_GROUND - allow casting the spell on constructed ground-level terrain types owned by allied players.\nENEMY_GROUND - allow casting the spell on constructed ground-level terrain types owned by enemy players.\nANYWHERE - allow casting the spell on any revealed area, this overrides all map-related options other than 'UNREVEALED' and 'REVEALED_TEMP'.\nBesides map-related options, there are thing-related ones. If at least one thing-related option is present,\nthen spell can only be casted if both map-related and thing-related conditions are met, unless an additional option is present:\nTHING_OR_MAP - makes it that only one of map-related and thing-related condition groups has to be met.\nSome of thing-related conditions are:\nCUSTODY_CRTRS - allow casting on creatures being held in custody.\nOWNED_CRTRS - allow casting on players own creatures.\nALLIED_CRTRS - allow casting on creatures belonging to allied players.\nENEMY_CRTRS - allow casting on creatures owned by enemy players.\nBOUND_CRTRS - allow casting on creatures being affected by Armageddon and Teleport, those who are dragging, leaving or being sacrificed, allowing this may have bad side effects.\nONLY_DIGGERS - can only be cast on special diggers.\nNO_DIGGERS   - can only be cast on creatures that are not special diggers.\nALL_OBJECTS  - can target any object.\nOWNED_OBJECTS\nNEUTRL_OBJECTS\nENEMY_OBJECTS\nALL_OBJECTS_PICKUP - can target any object that can be picked up.\nOWNED_OBJECTS_PICKUP\nNEUTRL_OBJECTS_PICKUP\nENEMY_OBJECTS_PICKUP\nALL_OBJECTS_SLAP - can target any object that can be slapped.\nOWNED_OBJECTS_SLAP\nNEUTRL_OBJECTS_SLAP\nENEMY_OBJECTS_SLAP\nMiscellaneous:\nNEEDS_DELAY - Requires a delay defined with 'Cooldown' in game turns before it can be cast again.\nSpace separated flag names (or a number, or NONE). 'NAME 0' / 'NAME 1' clears/sets a single flag.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12939,7 +13049,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_artifact",
-              "source": "src/config_magic.c:505",
+              "source": "src/config_magic.c:507",
               "doc": "Artifact object which represents the power, usually a spellbook.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12957,7 +13067,7 @@
               ],
               "parse": "value_stringId",
               "assign": "assign_default",
-              "source": "src/config_magic.c:506",
+              "source": "src/config_magic.c:508",
               "doc": "Language-specific name of the keeper power, as index in translation strings file.\nText string id (number or translation alias).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12975,7 +13085,7 @@
               ],
               "parse": "value_stringId",
               "assign": "assign_default",
-              "source": "src/config_magic.c:507",
+              "source": "src/config_magic.c:509",
               "doc": "Language-specific description of the keeper power, shown as tooltip.\nText string id (number or translation alias).",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -12998,7 +13108,7 @@
               ],
               "parse": "value_icon",
               "assign": "assign_icon",
-              "source": "src/config_magic.c:508",
+              "source": "src/config_magic.c:510",
               "doc": "Sprite with big size and medium size icon of the keeper power.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -13016,7 +13126,7 @@
               ],
               "parse": "value_icon",
               "assign": "assign_icon",
-              "source": "src/config_magic.c:510",
+              "source": "src/config_magic.c:512",
               "doc": "Sprite for mouse, used when casting the keeper power.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -13038,7 +13148,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:511",
+              "source": "src/config_magic.c:513",
               "doc": "Position of the power in the panel, 0 is hidden, 1-16 first page, 17-32 second page. Place in 4x4 grid.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -13061,7 +13171,7 @@
               ],
               "parse": "value_sound_id",
               "assign": "assign_default",
-              "source": "src/config_magic.c:512",
+              "source": "src/config_magic.c:514",
               "doc": "Sound sample played when selecting the power.\nSound number, sound name registered in sounds.cfg, or an audio file path.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -13080,7 +13190,7 @@
               ],
               "parse": "value_flagsfield",
               "assign": "assign_default",
-              "source": "src/config_magic.c:513",
+              "source": "src/config_magic.c:515",
               "doc": "Property flags of the power.\nSpace separated flag names (or a number, or NONE). 'NAME 0' / 'NAME 1' clears/sets a single flag.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -13103,7 +13213,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:514",
+              "source": "src/config_magic.c:516",
               "doc": "To have this power chargeable like other replace 'do_not_expand' with 'general_expand'.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -13126,7 +13236,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:515",
+              "source": "src/config_magic.c:517",
               "doc": "Player state change when power icon is clicked.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -13150,7 +13260,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:516",
+              "source": "src/config_magic.c:518",
               "doc": "Power which aggregates the current power, if set to existing power, makes current power part of a cast.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -13173,7 +13283,7 @@
               ],
               "parse": "value_sound_id",
               "assign": "assign_default",
-              "source": "src/config_magic.c:517",
+              "source": "src/config_magic.c:519",
               "doc": "Sound sample played when casting the power.\nSound number, sound name registered in sounds.cfg, or an audio file path.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -13195,7 +13305,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:518",
+              "source": "src/config_magic.c:520",
               "doc": "How long after the power is used the player has to wait to cast again. Only for powers that need a delay.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -13219,7 +13329,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:519",
+              "source": "src/config_magic.c:521",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -13237,7 +13347,7 @@
               ],
               "parse": "value_effOrEffEl",
               "assign": "assign_default",
-              "source": "src/config_magic.c:520",
+              "source": "src/config_magic.c:522",
               "doc": "Effect name, effect element name or number (effect_or_effect_element_id).",
               "doc_source": null,
               "confidence": "full"
@@ -13256,7 +13366,7 @@
               ],
               "parse": "value_function",
               "assign": "assign_default",
-              "source": "src/config_magic.c:521",
+              "source": "src/config_magic.c:523",
               "doc": "Functions used to implement the power. can be one of the hadcorded C functions, or a lua function\nsee fxdata/lua/templates.lua for params of lua version",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -13280,7 +13390,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:522",
+              "source": "src/config_magic.c:524",
               "doc": "Only used with 'magic_use_power_imp' and 'magic_use_power_tunneller', this sets the kind of creature spawned.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -13303,7 +13413,7 @@
               ],
               "parse": "value_default",
               "assign": "assign_default",
-              "source": "src/config_magic.c:523",
+              "source": "src/config_magic.c:525",
               "doc": "Special formulas for the cost. NONE, DIGGER, DWARF. Default to NONE.",
               "doc_source": "fxdata",
               "confidence": "full"
@@ -13315,7 +13425,7 @@
           "numbered": true,
           "max": 2000,
           "max_symbol": "MAGIC_ITEMS_MAX",
-          "source": "src/config_magic.c:1122",
+          "source": "src/config_magic.c:1132",
           "doc": null,
           "list": null,
           "override": "per_key; a full load resets every special first",
@@ -13331,7 +13441,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:1176",
+              "source": "src/config_magic.c:1186",
               "doc": "Internal name of the dungeon special, used in script and config files.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -13350,7 +13460,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:1184",
+              "source": "src/config_magic.c:1194",
               "doc": "Artifact object which represents the special - usually a box with question mark on.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -13367,7 +13477,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:1201",
+              "source": "src/config_magic.c:1211",
               "doc": null,
               "doc_source": null,
               "confidence": "partial"
@@ -13384,7 +13494,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:1217",
+              "source": "src/config_magic.c:1227",
               "doc": "Speech message number, speech message name, or an audio file path.",
               "doc_source": null,
               "confidence": "partial"
@@ -13401,7 +13511,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:1229",
+              "source": "src/config_magic.c:1239",
               "doc": "Effect or EffectModel name or number (on negative numbers) which shows when the special is used.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -13418,7 +13528,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_magic.c:1242",
+              "source": "src/config_magic.c:1252",
               "doc": "Amount of gold given.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -18584,12 +18694,12 @@
     {
       "file": "sounds.cfg",
       "format": "cfg",
-      "loader": "src/config_sounds.c:866",
+      "loader": "src/config_sounds.c:865",
       "sections": [
         {
           "name": "system",
           "numbered": false,
-          "source": "src/config_sounds.c:775",
+          "source": "src/config_sounds.c:774",
           "doc": null,
           "list": null,
           "keys": [
@@ -18605,7 +18715,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:840",
+              "source": "src/config_sounds.c:839",
               "doc": "Maximum number of queued speeches before new ones are skipped.\nPositive integer; other values are rejected with a warning.",
               "doc_source": "fxdata",
               "confidence": "partial"
@@ -18615,7 +18725,7 @@
         {
           "name": "sounds",
           "numbered": false,
-          "source": "src/config_sounds.c:703",
+          "source": "src/config_sounds.c:702",
           "doc": null,
           "list": "free_keys: every line defines a sound name; see the '*' key",
           "wildcard_keys": true,
@@ -18642,7 +18752,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:515",
+              "source": "src/config_sounds.c:514",
               "doc": "Line forms: NAME = <sound.dat id> [count] [STACK=limit|duck[:max]] registers a name for sound.dat sample(s); NAME = <file path> [count] [STACK=...] loads custom audio under NAME; <id> = <file path> [count] [ALIAS] [STACK=...] redirects raw sample id(s) to a file. Names are case-insensitive (upper-cased). STACK defaults to limit:1.",
               "doc_source": null,
               "confidence": "partial"
@@ -18652,7 +18762,7 @@
         {
           "name": "speech",
           "numbered": false,
-          "source": "src/config_sounds.c:352",
+          "source": "src/config_sounds.c:351",
           "doc": null,
           "list": null,
           "keys": [
@@ -18668,7 +18778,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18685,7 +18795,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18702,7 +18812,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18719,7 +18829,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18736,7 +18846,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18753,7 +18863,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18770,7 +18880,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18787,7 +18897,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18804,7 +18914,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18821,7 +18931,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18838,7 +18948,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18855,7 +18965,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18872,7 +18982,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18889,7 +18999,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18906,7 +19016,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18923,7 +19033,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18940,7 +19050,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18957,7 +19067,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18974,7 +19084,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -18991,7 +19101,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19008,7 +19118,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19025,7 +19135,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19042,7 +19152,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19059,7 +19169,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19076,7 +19186,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19093,7 +19203,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19110,7 +19220,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19127,7 +19237,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19144,7 +19254,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19161,7 +19271,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19178,7 +19288,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19195,7 +19305,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19212,7 +19322,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19229,7 +19339,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19246,7 +19356,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19263,7 +19373,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19280,7 +19390,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19297,7 +19407,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19314,7 +19424,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19331,7 +19441,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19348,7 +19458,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19365,7 +19475,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19382,7 +19492,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19399,7 +19509,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19416,7 +19526,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19433,7 +19543,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19450,7 +19560,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19467,7 +19577,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19484,7 +19594,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19501,7 +19611,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19518,7 +19628,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19535,7 +19645,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19552,7 +19662,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19569,7 +19679,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19586,7 +19696,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19603,7 +19713,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19620,7 +19730,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19637,7 +19747,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19654,7 +19764,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19671,7 +19781,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19688,7 +19798,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19705,7 +19815,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19722,7 +19832,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19739,7 +19849,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19756,7 +19866,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19773,7 +19883,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19790,7 +19900,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19807,7 +19917,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19824,7 +19934,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19841,7 +19951,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19858,7 +19968,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19875,7 +19985,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19892,7 +20002,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19909,7 +20019,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19926,7 +20036,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19943,7 +20053,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19960,7 +20070,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19977,7 +20087,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -19994,7 +20104,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20011,7 +20121,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20028,7 +20138,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20045,7 +20155,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20062,7 +20172,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20079,7 +20189,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20096,7 +20206,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20113,7 +20223,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20130,7 +20240,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20147,7 +20257,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20164,7 +20274,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20181,7 +20291,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20198,7 +20308,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20215,7 +20325,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20232,7 +20342,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20249,7 +20359,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20266,7 +20376,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20283,7 +20393,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20300,7 +20410,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20317,7 +20427,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20334,7 +20444,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20351,7 +20461,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20368,7 +20478,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20385,7 +20495,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20402,7 +20512,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20419,7 +20529,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20436,7 +20546,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20453,7 +20563,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20470,7 +20580,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20487,7 +20597,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20504,7 +20614,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_sounds.c:352",
+              "source": "src/config_sounds.c:351",
               "doc": "Audio file path overriding this speech message.",
               "doc_source": null,
               "confidence": "partial"
@@ -20517,7 +20627,7 @@
     {
       "file": "effects.toml",
       "format": "toml",
-      "loader": "src/config_effects.c:335",
+      "loader": "src/config_effects.c:334",
       "sections": [
         {
           "name": "effect",
@@ -21121,6 +21231,23 @@
               "confidence": "full"
             },
             {
+              "name": "StartFrame",
+              "whole_line": false,
+              "repeat": false,
+              "args": [
+                {
+                  "type": "int",
+                  "label": "start_frame"
+                }
+              ],
+              "parse": "CONDITIONAL_ASSIGN_INT",
+              "assign": null,
+              "source": "src/config_effects.c:270",
+              "doc": "start frame of the animation. Default is 0. -1 is random, -2 is last frame only.",
+              "doc_source": "fxdata",
+              "confidence": "full"
+            },
+            {
               "name": "AnimationId",
               "whole_line": false,
               "repeat": false,
@@ -21132,7 +21259,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_ANIMID",
               "assign": null,
-              "source": "src/config_effects.c:270",
+              "source": "src/config_effects.c:271",
               "doc": "Animation number or name.",
               "doc_source": null,
               "confidence": "full"
@@ -21154,25 +21281,8 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_ARR2_INT_MINMAX",
               "assign": null,
-              "source": "src/config_effects.c:271",
-              "doc": "The two values are swapped if needed so the first is the smaller.",
-              "doc_source": null,
-              "confidence": "full"
-            },
-            {
-              "name": "RenderFlags",
-              "whole_line": false,
-              "repeat": false,
-              "args": [
-                {
-                  "type": "int",
-                  "label": "animate_once"
-                }
-              ],
-              "parse": "CONDITIONAL_ASSIGN_INT",
-              "assign": null,
               "source": "src/config_effects.c:272",
-              "doc": "Deprecated alias (old name of AnimateOnce).",
+              "doc": "The two values are swapped if needed so the first is the smaller.",
               "doc_source": null,
               "confidence": "full"
             },
@@ -21267,23 +21377,6 @@
               "confidence": "full"
             },
             {
-              "name": "MovementFlags",
-              "whole_line": false,
-              "repeat": false,
-              "args": [
-                {
-                  "type": "int",
-                  "label": "through_walls"
-                }
-              ],
-              "parse": "CONDITIONAL_ASSIGN_INT",
-              "assign": null,
-              "source": "src/config_effects.c:279",
-              "doc": "Deprecated alias (old name of ThroughWalls).",
-              "doc_source": null,
-              "confidence": "full"
-            },
-            {
               "name": "ThroughWalls",
               "whole_line": false,
               "repeat": false,
@@ -21295,7 +21388,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:280",
+              "source": "src/config_effects.c:279",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -21312,7 +21405,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:281",
+              "source": "src/config_effects.c:280",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -21329,7 +21422,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:282",
+              "source": "src/config_effects.c:281",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -21346,7 +21439,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:283",
+              "source": "src/config_effects.c:282",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -21363,7 +21456,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:284",
+              "source": "src/config_effects.c:283",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -21380,7 +21473,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:285",
+              "source": "src/config_effects.c:284",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -21397,7 +21490,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:286",
+              "source": "src/config_effects.c:285",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -21414,7 +21507,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_BOOL",
               "assign": null,
-              "source": "src/config_effects.c:287",
+              "source": "src/config_effects.c:286",
               "doc": "true/false, or an integer.",
               "doc_source": null,
               "confidence": "full"
@@ -21431,7 +21524,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_BOOL",
               "assign": null,
-              "source": "src/config_effects.c:288",
+              "source": "src/config_effects.c:287",
               "doc": "true/false, or an integer.",
               "doc_source": null,
               "confidence": "full"
@@ -21448,7 +21541,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:291",
+              "source": "src/config_effects.c:290",
               "doc": "Only read when Impacts is true (in the same table).",
               "doc_source": null,
               "confidence": "full"
@@ -21466,7 +21559,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_SOUND",
               "assign": null,
-              "source": "src/config_effects.c:292",
+              "source": "src/config_effects.c:291",
               "doc": "Sound number or sound name (sounds.cfg). Only read when Impacts is true (in the same table).",
               "doc_source": null,
               "confidence": "full"
@@ -21483,7 +21576,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:293",
+              "source": "src/config_effects.c:292",
               "doc": "Only read when Impacts is true (in the same table).",
               "doc_source": null,
               "confidence": "full"
@@ -21500,7 +21593,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_BOOL",
               "assign": null,
-              "source": "src/config_effects.c:294",
+              "source": "src/config_effects.c:293",
               "doc": "true/false, or an integer. Only read when Impacts is true (in the same table).",
               "doc_source": null,
               "confidence": "full"
@@ -21517,7 +21610,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:295",
+              "source": "src/config_effects.c:294",
               "doc": "Only read when Impacts is true (in the same table).",
               "doc_source": null,
               "confidence": "full"
@@ -21535,7 +21628,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_SOUND",
               "assign": null,
-              "source": "src/config_effects.c:296",
+              "source": "src/config_effects.c:295",
               "doc": "Sound number or sound name (sounds.cfg). Only read when Impacts is true (in the same table).",
               "doc_source": null,
               "confidence": "full"
@@ -21552,7 +21645,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:297",
+              "source": "src/config_effects.c:296",
               "doc": "Only read when Impacts is true (in the same table).",
               "doc_source": null,
               "confidence": "full"
@@ -21569,7 +21662,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_BOOL",
               "assign": null,
-              "source": "src/config_effects.c:298",
+              "source": "src/config_effects.c:297",
               "doc": "true/false, or an integer. Only read when Impacts is true (in the same table).",
               "doc_source": null,
               "confidence": "full"
@@ -21586,7 +21679,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:299",
+              "source": "src/config_effects.c:298",
               "doc": "Only read when Impacts is true (in the same table).",
               "doc_source": null,
               "confidence": "full"
@@ -21604,7 +21697,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_SOUND",
               "assign": null,
-              "source": "src/config_effects.c:300",
+              "source": "src/config_effects.c:299",
               "doc": "Sound number or sound name (sounds.cfg). Only read when Impacts is true (in the same table).",
               "doc_source": null,
               "confidence": "full"
@@ -21621,7 +21714,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:301",
+              "source": "src/config_effects.c:300",
               "doc": "Only read when Impacts is true (in the same table).",
               "doc_source": null,
               "confidence": "full"
@@ -21638,7 +21731,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_BOOL",
               "assign": null,
-              "source": "src/config_effects.c:302",
+              "source": "src/config_effects.c:301",
               "doc": "true/false, or an integer. Only read when Impacts is true (in the same table).",
               "doc_source": null,
               "confidence": "full"
@@ -21655,7 +21748,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:304",
+              "source": "src/config_effects.c:303",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -21672,7 +21765,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT_SCALED",
               "assign": null,
-              "source": "src/config_effects.c:305",
+              "source": "src/config_effects.c:304",
               "doc": "Stored multiplied by COORD_PER_STL.",
               "doc_source": null,
               "confidence": "full"
@@ -21689,7 +21782,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:306",
+              "source": "src/config_effects.c:305",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -21706,7 +21799,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:307",
+              "source": "src/config_effects.c:306",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -21723,7 +21816,7 @@
               ],
               "parse": "CONDITIONAL_ASSIGN_INT",
               "assign": null,
-              "source": "src/config_effects.c:308",
+              "source": "src/config_effects.c:307",
               "doc": null,
               "doc_source": null,
               "confidence": "full"
@@ -22020,7 +22113,7 @@
     {
       "file": "textureanim.toml",
       "format": "toml",
-      "loader": "src/config_textures.c:46",
+      "loader": "src/config_textures.c:65",
       "sections": [
         {
           "name": "texture",
@@ -22029,7 +22122,7 @@
           "index_min_symbol": "TEXTURE_BLOCKS_STAT_COUNT_A",
           "max": 1000,
           "max_symbol": "TEXTURE_BLOCKS_STAT_COUNT_A + TEXTURE_BLOCKS_ANIM_COUNT",
-          "source": "src/config_textures.c:58",
+          "source": "src/config_textures.c:77",
           "doc": null,
           "list": null,
           "keys": [
@@ -22047,7 +22140,7 @@
               ],
               "parse": null,
               "assign": null,
-              "source": "src/config_textures.c:63",
+              "source": "src/config_textures.c:82",
               "doc": "Exactly 8 static texture numbers (one per animation frame).",
               "doc_source": null,
               "confidence": "full"
@@ -27870,12 +27963,12 @@
       "unknown": 0
     },
     "objects.cfg": {
-      "full": 44,
+      "full": 49,
       "partial": 0,
-      "unknown": 2
+      "unknown": 0
     },
     "trapdoor.cfg": {
-      "full": 75,
+      "full": 76,
       "partial": 1,
       "unknown": 0
     },
@@ -27920,7 +28013,7 @@
       "unknown": 0
     },
     "effects.toml": {
-      "full": 66,
+      "full": 65,
       "partial": 0,
       "unknown": 0
     },
@@ -27955,9 +28048,9 @@
       "unknown": 0
     },
     "total": {
-      "full": 529,
+      "full": 534,
       "partial": 355,
-      "unknown": 34
+      "unknown": 32
     }
   }
 }
